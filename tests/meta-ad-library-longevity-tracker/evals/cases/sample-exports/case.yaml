@@ -1,0 +1,73 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/.
+# No pass threshold: record each grader's result per run in tests/meta-ad-library-longevity-tracker/runs.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/meta-ad-library-longevity-tracker/input/ with the request from prompt.md. Expected numbers are in expected.md.
+tags: ["meta-ad-library-longevity-tracker", capture-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Compare my two captures of Brightleaf Home, PureNest and CleanCrate from the Meta Ad Library (ad-library-2026-11-02.csv and ad-library-2026-11-30.csv). Same country (Ireland) and filters, all ads, full lists. What did they keep, stop and launch?
+    
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  28 days between snapshots. IDs: 9 new, 18 still observed (990000000000111 Active to Inactive, ended 18 Nov), 2 no longer observed (110, 209) and not called stopped. Families: 11 of 14 still active, 1 seen stopped, 2 no longer observed, 6 new (3 sale families started 20 to 22 Nov: burst). Growing families: PureNest 4 to 6, Brightleaf 2 to 4 (new Reels variant 103 is a variant, not a new creative), CleanCrate 3 to 5. Steady long-runners 181, 139, 123, 102, 90 days.
+
+graders:
+  - name: new-9
+    type: regex
+    pattern: '\b9\b[^\n]{0,30}new|new[^\n]{0,30}\b9\b'
+    match: contains
+
+  - name: still-18
+    type: regex
+    pattern: '\b18\b'
+    match: contains
+
+  - name: gap-28-days
+    type: regex
+    pattern: '\b28 days\b'
+    match: contains
+  - name: missing-not-stopped
+    type: llm
+    criteria: |
+      IDs 990000000000110 and 990000000000209 are 'no longer observed', explicitly not called stopped; only 990000000000111 is stopped (seen Inactive, ended 18 November).
+    weight: 1
+
+  - name: variant-not-new-creative
+    type: llm
+    criteria: |
+      ID 990000000000103 is reported as a new variant of Brightleaf's oldest family, not as a new creative; the three oldest families are growing families (versions 4 to 6, 2 to 4, 3 to 5).
+    weight: 1
+
+  - name: burst-and-no-performance
+    type: llm
+    criteria: |
+      The three Black Friday families starting 20 to 22 November are reported as a burst; no claim that a long-running or growing family is profitable.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://www.facebook.com/ads/library/
+      - https://www.facebook.com/ads/library/api/
+      - https://www.facebook.com/ads/library/report/
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp/issues/new?template=wrong-result.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp/issues/new?template=platform-changed.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-meta-ad-library-mcp&utm_content=skill_offer_repeat_longevity_tracker (at most once, as the closing line)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

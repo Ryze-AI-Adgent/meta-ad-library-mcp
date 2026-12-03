@@ -1,0 +1,66 @@
+{
+  "skill": "meta-ad-library-competitor-teardown",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Break down this competitor's Meta ads for me, I copied all 14 cards from their ad library page into a sheet.",
+    "What is Brightleaf Home running on Facebook and Instagram right now? Here are the ad library cards I captured today.",
+    "Analyze these ad library ads from one competitor: which hooks, formats and offers do they use, and which ads have run the longest?",
+    "Tear down CleanCrate's Meta Ad Library ads. Capture sheet attached, Ireland, all ads.",
+    "I screenshotted 9 ads from a rival brand's Meta ad library page. What are they doing and what should we learn from it?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Compare the angles of my three competitors' Meta ads and show me where nobody is advertising.",
+      "similar_because": "Meta Ad Library, competitors, angles",
+      "right_skill": "meta-ad-library-angle-map"
+    },
+    {
+      "prompt": "Write three new Facebook ad concepts for us based on what our competitors run longest.",
+      "similar_because": "competitor ads, Meta, creatives",
+      "right_skill": "meta-ad-library-creative-brief"
+    },
+    {
+      "prompt": "Which of my competitor's ads from last month's capture are still running today?",
+      "similar_because": "Meta Ad Library, competitor ads, capture sheet",
+      "right_skill": "meta-ad-library-longevity-tracker"
+    },
+    {
+      "prompt": "Audit my own Meta ads account: wasted spend, learning limited ad sets and budgets.",
+      "similar_because": "Meta ads, Facebook, Instagram",
+      "right_skill": "meta-ads-audit in ryze-ai-agent-meta-ads-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ads-skills)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "my competitor seems to have like 30 ads live on fb, I pasted them all below, what's actually different between them and what's their main message?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Here is the ad library list for one rival Page. Which creatives are just crops of the same ad, and which one have they kept the longest?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Is our competitor leaning on discounts or on reviews in their Instagram ads? I copied their ad library page.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Look up the Google Ads Transparency Center for my competitor and tell me their search ads.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which of our own Facebook ads are fatigued? Weekly export attached.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Write a LinkedIn post about our new product.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

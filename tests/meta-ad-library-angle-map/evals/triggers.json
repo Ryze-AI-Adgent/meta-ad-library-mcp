@@ -1,0 +1,66 @@
+{
+  "skill": "meta-ad-library-angle-map",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "What angles do my three competitors use in their Meta ads? I captured all their ad library cards today.",
+    "Map competitor offers on Facebook: who discounts, who offers free shipping, who has a guarantee? Capture sheets attached.",
+    "Where is the gap in our market's ads? Here are the Meta Ad Library captures of four rival brands.",
+    "Compare the messaging of PureNest, CleanCrate and Brightleaf in the Meta ad library and show me what everyone repeats.",
+    "Build an angle by competitor matrix from these ad library cards (3 Pages, Ireland, all ads)."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Break down one competitor's Meta ads in depth: hooks, formats, longest-running ads.",
+      "similar_because": "Meta Ad Library, competitor, angles",
+      "right_skill": "meta-ad-library-competitor-teardown"
+    },
+    {
+      "prompt": "Turn the longest-running competitor ads into three briefs for our next Meta ads.",
+      "similar_because": "competitor ads, angles, Meta",
+      "right_skill": "meta-ad-library-creative-brief"
+    },
+    {
+      "prompt": "What did my competitors launch or stop since my capture four weeks ago?",
+      "similar_because": "Meta Ad Library, competitors, offers",
+      "right_skill": "meta-ad-library-longevity-tracker"
+    },
+    {
+      "prompt": "Research my competitors' websites and how they position themselves.",
+      "similar_because": "competitors, offers, positioning",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "everyone in my niche seems to run the same 'black friday 30% off' ads on insta, can you show me who says what and what nobody is saying? i copied the ad library for 3 brands",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Which messages are overused by my competitors on Facebook and which are untouched? Captures of 4 Pages attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Put our ads next to the three competitors' ad library ads and tell me where we look the same.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write me 5 headlines for a Facebook ad about our discount.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which of our ad sets overlap in audience?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Map our competitors' keywords in Google search.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

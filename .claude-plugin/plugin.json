@@ -1,0 +1,29 @@
+{
+  "name": "meta-ad-library",
+  "displayName": "Meta Ad Library Skills by Ryze AI",
+  "version": "1.2.0",
+  "description": "Five Claude skills for Meta Ad Library research. Review competitors, map offers, draft creative briefs and track changes. Use capture sheets or search through Ryze AI.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-meta-ad-library-mcp&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-meta-ad-library-mcp&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "meta-ad-library",
+    "facebook-ad-library",
+    "competitor-ads",
+    "ad-spy",
+    "creative-strategy",
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "claude-skills",
+    "claude-code",
+    "mcp",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

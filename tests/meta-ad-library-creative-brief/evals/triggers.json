@@ -1,0 +1,66 @@
+{
+  "skill": "meta-ad-library-creative-brief",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Write a creative brief from competitor ads: here is the Meta ad library capture of three brands and our product facts.",
+    "What should our next Meta ads be? Use what our competitors keep running longest in the ad library.",
+    "Turn ad library winners into test ideas for our Facebook and Instagram ads. Capture sheet and brand facts attached.",
+    "Our competitors have ads running for six months on Meta. Give me three original concepts for us inspired by the pattern, plus a test plan.",
+    "From these ad library cards, find the long-running creatives and brief three new ads for our dish soap."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Break down one competitor's Meta ads: which hooks and formats do they use?",
+      "similar_because": "competitor ads, Meta Ad Library",
+      "right_skill": "meta-ad-library-competitor-teardown"
+    },
+    {
+      "prompt": "Which angles do all my competitors repeat in their Meta ads?",
+      "similar_because": "competitor ads, angles",
+      "right_skill": "meta-ad-library-angle-map"
+    },
+    {
+      "prompt": "Write three Facebook ad variations for our 20% off bundle offer.",
+      "similar_because": "Facebook ads, creatives, offers",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Which of my own Meta ads should I replace because they are fatigued?",
+      "similar_because": "Meta ads, creatives, replacing ads",
+      "right_skill": "meta-creative-fatigue in ryze-ai-agent-meta-ads-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ads-skills)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "competitors keep the same video ads running for months on fb. can u look at their ad library list and tell me what our next 3 ads should be? we sell candles, facts below",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Brief our designer: three Instagram ad concepts based on the competitor ads that have run longest. Captures attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Use the Meta ad library cards below to plan our next creative test, with a budget split for 400 EUR.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Is my competitor's video ad profitable? It has run for 200 days.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Write our brand voice guide.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Plan a Google Ads search campaign for our new product.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

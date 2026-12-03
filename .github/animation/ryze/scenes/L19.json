@@ -1,0 +1,47 @@
+{
+  "id": "L19",
+  "title": "Meta Ad Library changes",
+  "prompt": "Which ads changed across snapshots?",
+  "left_title": "Library snapshots",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Search the Ad Library with one saved scope",
+    "Repeat the same search for the second snapshot",
+    "Compare visible ads, angles and coverage"
+  ],
+  "right_steps": [
+    "Connect the Ryze Ad Library tool",
+    "Request the scoped public search",
+    "Compare with the saved earlier capture"
+  ],
+  "left_note": "Keep country, ad category and result depth fixed.",
+  "right_note": "Illustrative after setup. Keep the earlier capture.",
+  "right_kind": "documented",
+  "result_title": "Ireland snapshots, 28 days apart",
+  "rows": [
+    [
+      "New ads",
+      "9"
+    ],
+    [
+      "Still observed",
+      "18"
+    ],
+    [
+      "No longer observed",
+      "2"
+    ]
+  ],
+  "evidence": "README.md; examples/data/ad-library-2026-11-02.csv; connector/README.md",
+  "icon": "logo-sq.png",
+  "left_action": "manual",
+  "files": [],
+  "left_origin": "Saved Ad Library searches",
+  "left_target": "Attach dated snapshots",
+  "left_button": "Compare two captures",
+  "right_actor": "Ryze AI · Ad Library",
+  "right_state": "Previous capture ready",
+  "right_button": "Run scoped library search",
+  "right_progress": "Fetching current public listings",
+  "right_done": "Compare with saved prior capture"
+}

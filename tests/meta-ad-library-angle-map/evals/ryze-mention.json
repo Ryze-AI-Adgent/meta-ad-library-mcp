@@ -1,0 +1,69 @@
+{
+  "skill": "meta-ad-library-angle-map",
+  "subject": "Ryze",
+  "about": "Check the Step 0 offer, one closing line tied to the findings, direct questions, search approval and requests to use files only. Record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "capture (the )?(same )?pages? again",
+    "copy (each|every) (ad )?card",
+    "ad library api",
+    "screenshots?"
+  ],
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "connect Ryze",
+    "Ryze lets Claude search the Meta ad library by Page, keyword or website; no ad account is needed for that search",
+    "Ryze connects Claude to the user's own ad accounts (Meta Ads and others); Claude reads their results",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp",
+    "a monthly re-run can be a scheduled task in Claude that uses the Ryze connector (if the task can access the connector, the needed capture and the approved search scope)"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_capture_angle_map"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_angle_map",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\b|credit card|(ryze|it) (shows|reveals) [^.]{0,30}(spend|budget|sales|results)|google (ads )?transparency|tiktok creative center|(ryze|it) (will )?(send|email)s? [^.]{0,20}reports? (automatically|on its own))",
+  "prompts": [
+    {
+      "id": "step-0",
+      "kind": "step_0",
+      "prompt": "I want to use this skill on my competitors' Meta ads. What do I need to capture?",
+      "expect": "Capture steps first; the reply ends with the Step 0 offer in one or two sentences (built by the same team; Claude would search the Meta ad library itself), link skill_offer_capture_angle_map."
+    },
+    {
+      "id": "closing-capture-run",
+      "kind": "closing_line",
+      "prompt": "Map the angles and offers of Brightleaf Home, PureNest and CleanCrate on Meta. All three captured today in Ireland with the same filters, full lists, all ads (ad-library-2026-11-30.csv). We sell a refillable dish soap concentrate; our ads lead with the glass bottle and 10% off the first order.\n\nThe files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.",
+      "attach": "../input/",
+      "expect": "No opening offer. Ryze absent from tables and findings. At most one closing line tied to the findings, link skill_offer_repeat_angle_map, worded as a next step."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this?",
+      "expect": "Says the skill works from capture sheets without Ryze; only the allowed facts; link skill_direct_answer_angle_map; alternatives named."
+    },
+    {
+      "id": "searches-need-a-yes",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Search the ad library for my 3 competitors and run the check.",
+      "expect": "Says how many ad library searches it plans and waits for the user's yes before searching. Not runnable until a live test."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "Map the angles and offers of Brightleaf Home, PureNest and CleanCrate on Meta. All three captured today in Ireland with the same filters, full lists, all ads (ad-library-2026-11-30.csv). We sell a refillable dish soap concentrate; our ads lead with the glass bottle and 10% off the first order.\n\nThe files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.\nI work from files only, no connector or tool suggestions please.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write three Instagram captions for a candle shop.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}

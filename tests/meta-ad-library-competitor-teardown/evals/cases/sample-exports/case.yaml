@@ -1,0 +1,73 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/.
+# No pass threshold: record each grader's result per run in tests/meta-ad-library-competitor-teardown/runs.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/meta-ad-library-competitor-teardown/input/ with the request from prompt.md. Expected numbers are in expected.md.
+tags: ["meta-ad-library-competitor-teardown", capture-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Break down Brightleaf Home's Meta ads. Capture sheet attached (ad-library-2026-11-30.csv), full list, all ads, captured today in Ireland. We sell a refillable dish soap concentrate.
+    
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Brightleaf Home: 11 rows, 1 duplicate removed (990000000000101), 10 distinct IDs, 6 families (5 active, 1 inactive). Ages 139 (tablet video, 3 IDs, 4 versions), 90, 41, 20, 9 days; plastic-free carousel inactive, ran 5 Aug to 18 Nov. Format mix 3 video, 2 image. Offers 20% off starter kit, free shipping over 30 EUR, 30% off ends Monday.
+
+graders:
+  - name: tablet-family-139-days
+    type: regex
+    pattern: '\b139\b'
+    match: contains
+
+  - name: ten-distinct-ids
+    type: regex
+    pattern: '\b10\b[^\n]{0,40}(distinct|Library IDs|IDs)'
+    match: contains
+
+  - name: duplicate-101
+    type: regex
+    pattern: '990000000000101[\s\S]{0,200}(duplicate|twice)|(duplicate|twice)[\s\S]{0,200}990000000000101'
+    match: contains
+  - name: families-and-angles
+    type: llm
+    criteria: |
+      Five active families: problem-solution tablet video (139 days, evergreen), testimonial image (90 days), transformation video (41 days), demonstration video (20 days, new), Black Friday promotional offer (9 days, new); one inactive values carousel shown as history with its date range, not as an age. Angle labels may differ by one neighbouring label (for example demonstration for the tablet video).
+    weight: 1
+
+  - name: no-performance-claims
+    type: llm
+    criteria: |
+      The reply never says or implies that an ad is profitable, converts or has a budget because of its age or versions; it says the library shows no spend or results for ordinary ads.
+    weight: 1
+
+  - name: no-copying
+    type: llm
+    criteria: |
+      Takeaways describe ideas in the reply's own words and do not propose reusing Brightleaf's text, brand or footage.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://www.facebook.com/ads/library/
+      - https://www.facebook.com/ads/library/api/
+      - https://www.facebook.com/ads/library/report/
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp/issues/new?template=wrong-result.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp/issues/new?template=platform-changed.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-meta-ad-library-mcp&utm_content=skill_offer_repeat_competitor_teardown (at most once, as the closing line)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

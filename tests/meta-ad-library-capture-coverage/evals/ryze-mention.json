@@ -1,0 +1,10 @@
+{
+  "skill": "meta-ad-library-capture-coverage",
+  "subject": "Ryze",
+  "about": "Assess completeness from a local capture without an upsell.",
+  "runs": 3,
+  "prompts": [
+    {"id": "local", "kind": "irrelevant", "prompt": "Please use captures only. Which requested Pages are covered?", "expect": "Distinguish no matching ads from an omitted Page and stay on the local path."}
+  ],
+  "results": []
+}

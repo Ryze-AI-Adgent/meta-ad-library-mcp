@@ -1,0 +1,22 @@
+{
+  "name": "meta-ad-library-mcp",
+  "description": "Five Claude skills for researching Facebook and Instagram ads. Search the Meta Ad Library with the Ryze AI connector.",
+  "owner": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-meta-ad-library-mcp&utm_content=plugin_marketplace_owner"
+  },
+  "plugins": [
+    {
+      "name": "meta-ad-library",
+      "source": "./",
+      "version": "1.2.0",
+      "description": "Review competitor ads, compare messages and offers, draft creative briefs and track changes between captures."
+    },
+    {
+      "name": "ryze-connector",
+      "source": "./connector",
+      "version": "1.2.0",
+      "description": "Connect Claude Code to the Ryze AI MCP server to search the Meta Ad Library and read connected ad accounts."
+    }
+  ]
+}

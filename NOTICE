@@ -1,0 +1,17 @@
+Meta Ad Library skills for Claude
+Copyright (c) 2026 Ryze AI. Licensed under the MIT License (see LICENSE).
+
+Sources
+-------
+
+The four skills in skills/ were written by Ryze AI for this repository. No third-party skill text
+is included. Meta's recommended text lengths (125 characters of primary
+text visible, 40 characters of headline) are public platform guidance, not copied text.
+
+Images
+------
+
+Platform and agent logos in assets/logos and assets/tiles: simple-icons (CC0-1.0), see
+assets/logos/SOURCE.txt and assets/logos/SIMPLE-ICONS-LICENSE-CC0.md. Brand marks remain
+trademarks of their owners. Meta, Facebook and Instagram are trademarks of Meta Platforms, Inc.
+This repository is not affiliated with or endorsed by Meta.

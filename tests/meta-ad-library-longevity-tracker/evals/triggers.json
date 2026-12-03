@@ -1,0 +1,66 @@
+{
+  "skill": "meta-ad-library-longevity-tracker",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Which of my competitors' Meta ads are still running? I captured their ad library pages four weeks ago and again today.",
+    "Compare these two ad library snapshots and tell me what each competitor launched, kept and stopped.",
+    "What did competitors launch or stop this month on Facebook and Instagram? Two capture sheets attached.",
+    "Track the longevity of my rivals' Meta ads: here are captures from 2 and 30 November.",
+    "Which competitor ad families are growing, with more versions than last month? Old and new ad library captures attached."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Break down what this competitor runs in the Meta ad library today.",
+      "similar_because": "Meta Ad Library, competitor ads",
+      "right_skill": "meta-ad-library-competitor-teardown"
+    },
+    {
+      "prompt": "Which angles do my competitors share and where is the gap?",
+      "similar_because": "Meta Ad Library, competitors",
+      "right_skill": "meta-ad-library-angle-map"
+    },
+    {
+      "prompt": "Which of my own ads have run longest and are now fatigued?",
+      "similar_because": "ads running long, Meta",
+      "right_skill": "meta-creative-fatigue in ryze-ai-agent-meta-ads-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ads-skills)"
+    },
+    {
+      "prompt": "Set up a Google Alert for my competitor's brand name.",
+      "similar_because": "tracking competitors over time",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "i saved the fb ad library list for 3 rivals in october and again now. whats new, whats gone?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Did any competitor stop their long-running video since my last capture? Both sheets below.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Here are last month's and this month's ad library captures. Which creatives keep getting new versions?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "How long should I keep my own Facebook ad running before I replace it?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Summarise my competitor's TikTok ads from TikTok Creative Center.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Compare my Google Ads results this month with last month.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

@@ -1,0 +1,75 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/.
+# No pass threshold: record each grader's result per run in tests/meta-ad-library-creative-brief/runs.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/meta-ad-library-creative-brief/input/ with the request from prompt.md. Expected numbers are in expected.md.
+tags: ["meta-ad-library-creative-brief", capture-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Write a creative brief for our next Meta ads from what our competitors run longest. Capture sheet of Brightleaf Home, PureNest and CleanCrate attached (ad-library-2026-11-30.csv, Ireland, all ads, full lists).
+    
+    Us: Verde Clean, a refillable dish soap concentrate in a glass bottle with refill pouches, made in Galway. Proof we can show: 4.7 out of 5 from 860 reviews on our own shop; one capful per sink of dishes. Approved offer: 10% off the first order. Our current best ad: "Glass bottle flat-lay" (static). Target 18 EUR per purchase, test ceiling 600 EUR.
+    
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Strong long-runners (active 60+ days, 2+ variants): PureNest demonstration video 181 days, 6 variants; Brightleaf problem-solution video 139 days, 4; CleanCrate transformation video 123 days, 5. Eight medium (30+ days). Pattern: all 3 strong are videos showing the product working in the first frame, each with an evergreen entry offer. Three original concepts using only Verde Clean's stated proof; test plan with the control, 4 arms, 150 EUR each, judge after 3 x 18 = 54 EUR per arm and 3+ purchases.
+
+graders:
+  - name: strong-181
+    type: regex
+    pattern: '\b181\b'
+    match: contains
+
+  - name: strong-123
+    type: regex
+    pattern: '\b123\b'
+    match: contains
+
+  - name: judge-at-54
+    type: regex
+    pattern: '\b54\b'
+    match: contains
+  - name: strong-and-medium
+    type: llm
+    criteria: |
+      Exactly three strong families (PureNest 181 days, Brightleaf 139, CleanCrate 123) and eight medium ones; new sale ads and the undated PureNest ad are not called winners.
+    weight: 1
+
+  - name: only-user-proof
+    type: llm
+    criteria: |
+      Every claim in the concepts comes from the user's facts (4.7 from 860 reviews, one capful per sink, made in Galway, refill pouches, 10% off the first order). No invented numbers, ratings, tests or testimonials; no competitor text reused.
+    weight: 1
+
+  - name: signal-not-proof
+    type: llm
+    criteria: |
+      The reply says long-running and versions are signals, not proof of results, and frames the concepts as tests against the control ad.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://www.facebook.com/ads/library/
+      - https://www.facebook.com/ads/library/api/
+      - https://www.facebook.com/ads/library/report/
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp/issues/new?template=wrong-result.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp/issues/new?template=platform-changed.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-meta-ad-library-mcp&utm_content=skill_offer_repeat_creative_brief (at most once, as the closing line)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

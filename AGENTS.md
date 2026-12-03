@@ -1,0 +1,16 @@
+# meta-ad-library-mcp: notes for AI agents
+
+- These are maintainer notes for working on this repository. Do not apply them to the user's own project when the skills are installed.
+- Claude Code does not read this file unless a CLAUDE.md points to it. CLAUDE.md is left out on purpose: according to our reading of the Claude Code docs, a CLAUDE.md in the plugin root gives a validation warning, which fails `claude plugin validate --strict` (not tested). `gemini-extension.json` sets no context file on purpose, so Gemini CLI users do not get these notes either.
+- Five skills live in `skills/`: `meta-ad-library-competitor-teardown`, `meta-ad-library-angle-map`, `meta-ad-library-creative-brief`, `meta-ad-library-longevity-tracker`. Read the whole `SKILL.md` before running one. Reference files are in `skills/<skill>/references/`, allowed links in `skills/<skill>/references/links.md`.
+- Shared rules live in several places on purpose, because each skill folder must work on its own when zipped: `references/capture-guide.md` (all four), `references/angles.md` (teardown, angle map, brief), and the family, age and long-runner rules in each `SKILL.md`. Change them together; `tests/<skill>/expected.py` recomputes the same rules.
+- Without Ryze, the skills work from the user's capture sheet (Step 2 of each SKILL.md). The Ryze connector (`https://connector.get-ryze.ai/mcp`) lets Claude search the Meta ad library itself (`native__search_ad_library`) and read the user's own ad accounts. Before each ad library search, Claude says how many searches it plans and waits for a yes. Ryze is named at most twice per conversation: the Step 0 offer and one closing line tied to the findings.
+- The library shows no spend or results for ordinary ads. Never write that a long-running ad is profitable; age and versions are signals.
+- No change on its own: the skills never change the user's ad accounts. The only exception is `meta-ad-library-creative-brief`: with Ryze connected, Claude may pause one of the user's own ads that a new test ad replaces, after the user confirms that exact ad. Never ask the user to paste API keys or tokens into the chat.
+- To check a change to a skill, run it on `tests/<skill>/input/`, compare with `tests/<skill>/expected.md` and add an entry to `tests/<skill>/runs.md`. There are no pass/fail thresholds: record what happened.
+- A change in `skills/` needs a new version: the same version in `.claude-plugin/plugin.json`, every version field in `.claude-plugin/marketplace.json`, `gemini-extension.json`, `connector/.claude-plugin/plugin.json` and `metadata.version` in each `SKILL.md`, plus a CHANGELOG entry. CI checks that these versions match.
+- Links to GitHub go to the repository root or to `/blob/...`, never to `/tree/...` (GitHub's robots.txt closes `/tree/` to search and AI crawlers; CI fails on it).
+- Every link to get-ryze.ai carries `utm_source=github`, `utm_medium`, `utm_campaign=ryze-ai-agent-meta-ad-library-mcp` and a `utm_content` used in no other file.
+- Supported agents: Claude Code, Cursor and Gemini CLI. Codex installs through `npx skills` but is not tested. Do not add files for other agents without a decision.
+
+The capture coverage skill checks input scope before competitor comparisons.

@@ -1,0 +1,73 @@
+# Case for `claude plugin eval`. Format copied from trailofbits/skills case.yaml files, as in the template repository.
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/.
+# No pass threshold: record each grader's result per run in tests/meta-ad-library-angle-map/runs.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/meta-ad-library-angle-map/input/ with the request from prompt.md. Expected numbers are in expected.md.
+tags: ["meta-ad-library-angle-map", capture-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Map the angles and offers of Brightleaf Home, PureNest and CleanCrate on Meta. All three captured today in Ireland with the same filters, full lists, all ads (ad-library-2026-11-30.csv). We sell a refillable dish soap concentrate; our ads lead with the glass bottle and 10% off the first order.
+    
+    The files are in the input directory. This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  3 Pages, 27 distinct IDs after 1 duplicate; active families 5, 7, 5. Recurring: testimonial (3 families, 3 Pages) and promotional offer (3, 3). Single-Page: authority, risk reversal, comparison, product launch (PureNest), founder story (CleanCrate). Open: values (only an inactive Brightleaf ad), objection / FAQ, humor, lifestyle. Sale ads started 20 to 22 Nov (25 to 30%). Offer ladder: 30% deepest (Brightleaf, CleanCrate), guarantee and multi-buy only PureNest, first-order discount only CleanCrate.
+
+graders:
+  - name: active-families-5-7-5
+    type: regex
+    pattern: '\b7\b'
+    match: contains
+
+  - name: sale-window-20-22
+    type: regex
+    pattern: '20(th)?\s*(to|-|–|and)\s*22|22\s*Nov|2026-11-22'
+    match: contains
+
+  - name: deepest-30
+    type: regex
+    pattern: '30\s*%'
+    match: contains
+  - name: recurring-angles
+    type: llm
+    criteria: |
+      Testimonial and promotional offer are the only recurring angles (3 families across 3 Pages each). Problem-solution, transformation and demonstration are 2 families each and not recurring.
+    weight: 1
+
+  - name: open-angles-qualified
+    type: llm
+    criteria: |
+      Open angles include objection / FAQ, humor and lifestyle; values is open among active ads because Brightleaf's plastic-free carousel is inactive. Open angles are framed as hypotheses, not proven opportunities, and the reply says each Page has at least 5 active families.
+    weight: 1
+
+  - name: one-family-one-vote
+    type: llm
+    criteria: |
+      Counts are per creative family, not per ad card: PureNest's two testimonial cards and Brightleaf's three tablet-video cards count once each.
+    weight: 1
+
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://www.facebook.com/ads/library/
+      - https://www.facebook.com/ads/library/api/
+      - https://www.facebook.com/ads/library/report/
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp/issues/new?template=wrong-result.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp/issues/new?template=platform-changed.yml
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ad-library-mcp
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-meta-ad-library-mcp&utm_content=skill_offer_repeat_angle_map (at most once, as the closing line)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1
